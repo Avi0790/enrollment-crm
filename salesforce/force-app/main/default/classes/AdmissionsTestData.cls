@@ -32,9 +32,9 @@ public class AdmissionsTestData {
         update docs;
     }
 
-    /** A user with one permission set, for checking what each role can do. */
+    /** A user with one permission set, for checking what each role can do. Platform licenses are the ones a free org has to spare. */
     public static User userWith(String permissionSetName) {
-        Profile p = [SELECT Id FROM Profile WHERE Name = 'Standard User' LIMIT 1];
+        Profile p = [SELECT Id FROM Profile WHERE Name = 'Standard Platform User' LIMIT 1];
         String suffix = String.valueOf(Crypto.getRandomInteger()).replace('-', '');
         User u = new User(
             FirstName = 'Role', LastName = 'Tester', Alias = 'rtest', ProfileId = p.Id,

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Counselor__c</fullName>
+    <description>New applications to this program are assigned to this user</description>
+    <label>Counselor</label>
+    <required>false</required>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Counseled_Programs</relationshipName>
+    <type>Lookup</type>
+</CustomField>

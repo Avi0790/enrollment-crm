@@ -1,0 +1,19 @@
+case,requirement,role,steps,expected_result
+01,R1,Applicant,Open the form. Fill in every field with made-up details. Submit.,A page shows a reference starting with APP- and three requested documents.
+02,R1,Applicant,Submit the form with the email left empty and a GPA of 4.5.,Both fields show an error. Nothing is saved.
+03,R2,Applicant,Submit with an email address you can open.,A confirmation email arrives with the same reference number.
+04,R3,Applicant,Open Check status. Enter the reference and email from case 03.,The status is Submitted and the document list matches.
+05,R3,Applicant,Enter the reference from case 03 with a different email.,No application details are shown.
+06,R4,Applicant,Submit the application from case 03 again with the same email in capitals.,A message says you already applied. Staff see only one application.
+07,R5,Counselor,Submit an application with the last name and birth date from case 03 and a new email. Open the Possible Duplicates list in Salesforce.,The new application is in the list. Both people still exist.
+08,R6,Counselor,Open the application from case 03. Mark two of three documents Received.,The status is still Submitted.
+09,R6,Counselor,Mark the third document Received.,The status changes to Ready for Review and a task is on the record.
+10,R7,Counselor,Open a Submitted application with missing documents. Change the status to Ready for Review.,An error says documents are missing. The status does not change.
+11,R8,Counselor,Move the application from case 09 to Under Review and then to Admitted.,Under Review is saved. Admitted is refused.
+12,R8,Manager,Change the same application to Admitted.,It is saved and Decision On shows today's date.
+13,R9,Analyst,Open any application and try to edit it.,The record opens. Editing is not possible.
+14,R10,Manager,Clear Open for Applications on Spring 2028. Then submit an application for that term.,The form says the term is not open. Nothing is saved.
+15,R11,Manager,Compare record counts in Salesforce with the three files in data/clean/sample.,All three counts match.
+16,R11,Manager,Pick 10 loaded applications at random. Compare each with the file.,All fields match.
+17,R12,Analyst,Open the enrollment dashboard. Compare applications per status with the All Applications list.,The numbers match.
+18,R12,Analyst,Open the Power BI report. Compare enrolled per term with the output of python -m reporting.build.,The numbers match.

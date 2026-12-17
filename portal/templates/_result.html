@@ -1,0 +1,9 @@
+<dl>
+  <dt>Reference</dt><dd class="ref">{{ result.reference }}</dd>
+  <dt>Status</dt><dd>{{ result.status }}</dd>
+  <dt>Program</dt><dd>{{ result.program }}</dd>
+  <dt>Start term</dt><dd>{{ result.term }}</dd>
+  <dt>Submitted</dt><dd>{{ result.submittedOn }}</dd>
+</dl>
+<h2>Documents</h2>
+<ul class="docs">{% for doc in result.documents %}<li><span>{{ doc.type }}</span><span class="{{ doc.status|lower }}">{{ doc.status }}</span></li>{% endfor %}</ul>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+<apiVersion>64.0</apiVersion>
+<assignments><name>Add_To_List</name>
+<label>Add To List</label>
+<locationX>264</locationX>
+<locationY>638</locationY>
+<assignmentItems><assignToReference>TaskList</assignToReference>
+<operator>Add</operator>
+<value><elementReference>NewTask</elementReference>
+</value>
+</assignmentItems>
+<connector><targetReference>Each_Application</targetReference>
+</connector>
+</assignments>
+<assignments><name>Fill_In_Task</name>
+<label>Fill In Task</label>
+<locationX>264</locationX>
+<locationY>518</locationY>
+<assignmentItems><assignToReference>NewTask.Subject</assignToReference>
+<operator>Assign</operator>
+<value><elementReference>TaskSubject</elementReference>
+</value>
+</assignmentItems>
+<assignmentItems><assignToReference>NewTask.WhatId</assignToReference>
+<operator>Assign</operator>
+<value><elementReference>Each_Application.Id</elementReference>
+</value>
+</assignmentItems>
+<assignmentItems><assignToReference>NewTask.OwnerId</assignToReference>
+<operator>Assign</operator>
+<value><elementReference>Each_Application.OwnerId</elementReference>
+</value>
+</assignmentItems>
+<assignmentItems><assignToReference>NewTask.ActivityDate</assignToReference>
+<operator>Assign</operator>
+<value><elementReference>DueDate</elementReference>
+</value>
+</assignmentItems>
+<assignmentItems><assignToReference>NewTask.Status</assignToReference>
+<operator>Assign</operator>
+<value><stringValue>Not Started</stringValue>
+</value>
+</assignmentItems>
+<assignmentItems><assignToReference>NewTask.Priority</assignToReference>
+<operator>Assign</operator>
+<value><stringValue>Normal</stringValue>
+</value>
+</assignmentItems>
+<connector><targetReference>Add_To_List</targetReference>
+</connector>
+</assignments>
+<description>Every day, creates a task for the owner of each application that was submitted 14 days ago and is still waiting for documents.</description>
+<environments>Default</environments>
+<formulas><name>DueDate</name>
+<dataType>Date</dataType>
+<expression>{!$Flow.CurrentDate} + 2</expression>
+</formulas>
+<formulas><name>FourteenDaysAgo</name>
+<dataType>Date</dataType>
+<expression>{!$Flow.CurrentDate} - 14</expression>
+</formulas>
+<formulas><name>TaskSubject</name>
+<dataType>String</dataType>
+<expression>&quot;Chase missing documents for &quot; &amp; {!Each_Application.Name}</expression>
+</formulas>
+<interviewLabel>Chase Missing Documents {!$Flow.CurrentDateTime}</interviewLabel>
+<label>Chase Missing Documents</label>
+<loops><name>Each_Application</name>
+<label>Each Application</label>
+<locationX>176</locationX>
+<locationY>398</locationY>
+<collectionReference>Find_Waiting_Applications</collectionReference>
+<iterationOrder>Asc</iterationOrder>
+<nextValueConnector><targetReference>Fill_In_Task</targetReference>
+</nextValueConnector>
+<noMoreValuesConnector><targetReference>Create_Tasks</targetReference>
+</noMoreValuesConnector>
+</loops>
+<processType>AutoLaunchedFlow</processType>
+<recordCreates><name>Create_Tasks</name>
+<label>Create Tasks</label>
+<locationX>176</locationX>
+<locationY>830</locationY>
+<inputReference>TaskList</inputReference>
+</recordCreates>
+<recordLookups><name>Find_Waiting_Applications</name>
+<label>Find Waiting Applications</label>
+<locationX>176</locationX>
+<locationY>278</locationY>
+<assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+<connector><targetReference>Each_Application</targetReference>
+</connector>
+<filterLogic>and</filterLogic>
+<filters><field>Status__c</field>
+<operator>EqualTo</operator>
+<value><stringValue>Submitted</stringValue>
+</value>
+</filters>
+<filters><field>Submitted_On__c</field>
+<operator>EqualTo</operator>
+<value><elementReference>FourteenDaysAgo</elementReference>
+</value>
+</filters>
+<getFirstRecordOnly>false</getFirstRecordOnly>
+<object>Application__c</object>
+<storeOutputAutomatically>true</storeOutputAutomatically>
+</recordLookups>
+<start><locationX>50</locationX>
+<locationY>0</locationY>
+<connector><targetReference>Find_Waiting_Applications</targetReference>
+</connector>
+<schedule><frequency>Daily</frequency>
+<startDate>2026-12-18</startDate>
+<startTime>14:00:00.000Z</startTime>
+</schedule>
+<triggerType>Scheduled</triggerType>
+</start>
+<status>Active</status>
+<variables><name>NewTask</name>
+<dataType>SObject</dataType>
+<isCollection>false</isCollection>
+<isInput>false</isInput>
+<isOutput>false</isOutput>
+<objectType>Task</objectType>
+</variables>
+<variables><name>TaskList</name>
+<dataType>SObject</dataType>
+<isCollection>true</isCollection>
+<isInput>false</isInput>
+<isOutput>false</isOutput>
+<objectType>Task</objectType>
+</variables>
+</Flow>

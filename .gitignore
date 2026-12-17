@@ -1,0 +1,13 @@
+.env
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.sf/
+.sfdx/
+/data/raw/
+/data/clean/
+/data/local.db
+/data/outbox/
+/data/warehouse.db

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Decision_On__c</fullName>
+    <description>Set automatically the first time a decision is recorded</description>
+    <label>Decision On</label>
+    <required>false</required>
+    <type>Date</type>
+</CustomField>

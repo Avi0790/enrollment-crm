@@ -1,0 +1,6 @@
+Code__c,Name,Start_Date__c,Application_Deadline__c,Open__c
+FA24,Fall 2024,2024-08-19,2024-06-01,false
+FA25,Fall 2025,2025-08-18,2025-06-01,false
+FA26,Fall 2026,2026-08-17,2026-06-01,false
+FA27,Fall 2027,2027-08-16,2027-06-01,true
+SP28,Spring 2028,2028-01-18,2027-11-15,true

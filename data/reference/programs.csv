@@ -1,0 +1,7 @@
+Code__c,Name,Department__c,Level__c,Seats__c
+CS-BS,Computer Science BS,Computer Science,Undergraduate,160
+NUR-BSN,Nursing BSN,Nursing,Undergraduate,120
+BUS-BS,Business Administration BS,Business,Undergraduate,200
+BIO-BS,Biology BS,Biology,Undergraduate,140
+MBA,Master of Business Administration,Business,Graduate,80
+DS-MS,Data Science MS,Computer Science,Graduate,60

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "_field.html" import show %}
+{% block title %}Check status{% endblock %}
+{% block content %}
+<h1>Check your application</h1>
+{% if missing %}<p class="notice" role="alert">No application matches that reference and email.</p>{% endif %}
+{% if result %}{% include "_result.html" %}<p><a href="{{ url_for('status') }}">Check another application</a></p>
+{% else %}<form method="post" novalidate>{{ form.hidden_tag() }}<div class="two">{{ show(form.reference) }}{{ show(form.email) }}</div><button>Check status</button></form>{% endif %}
+{% endblock %}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>GPA_Between_0_And_4</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISBLANK(GPA__c)), OR(GPA__c &lt; 0, GPA__c &gt; 4))</errorConditionFormula>
+    <errorDisplayField>GPA__c</errorDisplayField>
+    <errorMessage>GPA must be between 0.00 and 4.00.</errorMessage>
+</ValidationRule>

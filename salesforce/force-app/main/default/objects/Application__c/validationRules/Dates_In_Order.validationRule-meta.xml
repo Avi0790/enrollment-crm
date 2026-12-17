@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dates_In_Order</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(Decision_On__c &lt; Submitted_On__c, Enrolled_On__c &lt; Decision_On__c)</errorConditionFormula>
+    <errorMessage>Dates must run in order: submitted, decision, enrolled.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% from "_field.html" import show %}
+{% block title %}Apply{% endblock %}
+{% block content %}
+<h1>Apply for admission</h1>
+<p class="lead">You get a reference number to follow your application.</p>
+{% if refused %}<p class="notice" role="alert">{{ refused }} <a href="{{ url_for('status') }}">Check your status</a></p>{% endif %}
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  <fieldset><legend>About you</legend>
+    <div class="two">{{ show(form.first_name) }}{{ show(form.last_name) }}{{ show(form.email) }}{{ show(form.phone) }}{{ show(form.birth_date) }}</div>
+  </fieldset>
+  <fieldset><legend>Your studies</legend>
+    <div class="two">{{ show(form.program) }}{{ show(form.term) }}{{ show(form.gpa) }}</div>
+  </fieldset>
+  <button>Submit application</button>
+</form>
+{% endblock %}

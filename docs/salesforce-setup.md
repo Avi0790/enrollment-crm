@@ -43,6 +43,8 @@ The **Chase Missing Documents** flow comes with step 1. It runs daily.
 
 4. Share both folders with your staff: open Reports, then Dashboards, find the Admissions folder, choose Share and add each person or group with **View** access. New folders are visible only to you.
 
+Known limit: permission sets can add access but not remove it. A user on a standard profile can still edit students through that profile, even with the read-only analyst permission set. For a real school, give analysts a profile with minimum access.
+
 You can also build the reports by hand in the report builder. Still to do by hand:
 
 - [ ] **Record page:** in Lightning App Builder, add a Path on Status and put the Documents list at the top.

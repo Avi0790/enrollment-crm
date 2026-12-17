@@ -54,7 +54,7 @@ Duplicate matching found 406 of the 428 planted duplicate pairs (95%) and joined
 ## Status
 
 - [x] Portal in local mode, data cleanup and SQL reports: built and tested
-- [x] Salesforce app deployed to a Developer Edition org: 9 of 9 Apex tests pass, 98% coverage on the first deploy
+- [x] Salesforce app deployed to a Developer Edition org: 9 of 9 Apex tests pass, 98% coverage on the first deploy; now 10 of 10
 - [x] Four Salesforce reports, a dashboard and a scheduled flow
 - [x] Live check in the org: API, duplicate rules, status lookup, document workflow and reminder flow
 - [x] Portal signed in to the org with its own OAuth client (client credentials flow, API-only user): all 5 checks in `portal/live_check.py` passed against the live org

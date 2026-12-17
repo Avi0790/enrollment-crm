@@ -56,6 +56,26 @@ private class ApplicationWorkflowTest {
     }
 
     @IsTest
+    static void everyRoleCanOpenStudentsFromThePortalAndTheOldFiles() {
+        List<User> staff = new List<User>{
+            AdmissionsTestData.userWith('Admissions_Counselor'),
+            AdmissionsTestData.userWith('Admissions_Manager'),
+            AdmissionsTestData.userWith('Enrollment_Analyst')
+        };
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+            newApplication();
+            insert new Contact(FirstName = 'Old', LastName = 'Record', Email = 'old@example.com', Applicant_Id__c = 'T-1');
+            for (User person : staff) {
+                System.runAs(person) {
+                    Assert.areEqual(2, [
+                        SELECT Id FROM Contact WHERE Email IN ('flow@example.com', 'old@example.com') WITH USER_MODE
+                    ].size(), person.LastName + ' should see both students');
+                }
+            }
+        }
+    }
+
+    @IsTest
     static void twoHundredApplicationsAtOnce() {
         Program__c program = [SELECT Id FROM Program__c LIMIT 1];
         Term__c term = [SELECT Id FROM Term__c WHERE Code__c = 'T-OPEN'];

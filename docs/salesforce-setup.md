@@ -41,6 +41,8 @@ The **Chase Missing Documents** flow comes with step 1. It runs daily.
 2. Run `python3 salesforce/scripts/create_reports.py`. It creates the four reports and prints their totals.
 3. In `salesforce/reporting/main/default/dashboards/Admissions_Dashboards/Enrollment_Overview.dashboard-meta.xml`, replace `YOUR_ORG_USERNAME` with your Salesforce username. Then run `cd salesforce && sf project deploy start --source-dir reporting`.
 
+4. Share both folders with your staff: open Reports, then Dashboards, find the Admissions folder, choose Share and add each person or group with **View** access. New folders are visible only to you.
+
 You can also build the reports by hand in the report builder. Still to do by hand:
 
 - [ ] **Record page:** in Lightning App Builder, add a Path on Status and put the Documents list at the top.

@@ -25,7 +25,7 @@ All people and records are made up.
 | Roles | Counselor, manager, analyst and portal user. Only managers can record a decision. |
 | Data migration | Cleans three messy files, joins duplicate people, checks that every row is accounted for |
 | Reporting | SQL views and a Power BI star schema, plus Salesforce reports and a dashboard: funnel, yield, seats filled, days to decision |
-| Testing | 35 Python tests, 9 Apex test methods, and an 18-case UAT plan linked to 12 requirements |
+| Testing | 35 Python tests, 10 Apex test methods, and an 18-case UAT plan linked to 12 requirements |
 
 ## How it fits together
 
@@ -64,6 +64,12 @@ Duplicate matching found 406 of the 428 planted duplicate pairs (95%) and joined
 ## A bug the live check found
 
 All 9 Apex tests passed, but the first live check showed that the status page could not find any application. The email travels in a request header. Its name can reach Apex in lowercase, and Apex map keys are case sensitive. The tests set the header with the same capitals as the code, so they missed it. The lookup now ignores case, and the test sends the lowercase name.
+
+## Two access problems found before UAT
+
+Checking each role's access in the live org showed that staff could not open student records, and that the report folders were visible only to the administrator. The earlier checks had run as an administrator, who sees everything.
+
+Salesforce keeps a contact without an account private to its owner. Every student now belongs to one Applicants account, and a test opens student records as each role. The folders are shared with staff as part of the setup guide.
 
 ## Run it
 

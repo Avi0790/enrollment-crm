@@ -54,7 +54,7 @@ public without sharing class ApplicationIntakeService {
                 ].isEmpty();
                 applicant = new Contact(
                     FirstName = input.firstName.trim(), LastName = lastName, Email = email,
-                    Phone = input.phone, Birthdate = input.birthDate
+                    Phone = input.phone, Birthdate = input.birthDate, AccountId = ApplicantAccount.getId()
                 );
                 // Salesforce's standard duplicate rule would reject a look-alike outright. We flag it instead.
                 Database.DMLOptions options = new Database.DMLOptions();

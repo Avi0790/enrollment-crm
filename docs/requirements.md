@@ -12,7 +12,7 @@ Each requirement points to what builds it, the automated test and the UAT case.
 | R6 | When the last document arrives, the application moves to review and a task is created | `ApplicationDocumentTriggerHandler` | `lastDocumentMovesApplicationToReviewAndCreatesTask` | 08, 09 |
 | R7 | Steps cannot be skipped | `ApplicationRules` | `missingDocumentsAndSkippedStepsAreBlocked` | 10 |
 | R8 | Only managers record decisions | `Make_Admission_Decision` | `managerCanDecideAndCounselorCannot` | 11, 12 |
-| R9 | Analysts can read but not change | `Enrollment_Analyst` permission set | | 13 |
+| R9 | Analysts can read but not change | `Enrollment_Analyst` permission set | `everyRoleCanOpenStudentsFromThePortalAndTheOldFiles` (reading only) | 13 |
 | R10 | Closed terms take no applications | `findOpenTerm` | `badInputIsRefused` | 14 |
 | R11 | Old records are loaded once, with every row accounted for | `etl/clean.py` | `test_every_row_is_accounted_for` | 15, 16 |
 | R12 | Reports show the funnel, seats filled, days to decision and missing documents | `reporting/`, Salesforce reports | `test_reports_agree_with_the_data` | 17, 18 |

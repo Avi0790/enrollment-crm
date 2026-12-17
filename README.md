@@ -54,18 +54,19 @@ Duplicate matching found 406 of the 428 planted duplicate pairs (95%) and joined
 ## Status
 
 - [x] Portal in local mode, data cleanup and SQL reports: built and tested
-- [x] Salesforce app deployed to a Developer Edition org: 9 of 9 Apex tests pass, 98% coverage on the first deploy; now 10 of 10
+- [x] Salesforce app deployed to a Developer Edition org: 10 of 10 Apex tests pass (98% coverage, measured on the first deploy)
 - [x] Four Salesforce reports, a dashboard and a scheduled flow
 - [x] Live check in the org: API, duplicate rules, status lookup, document workflow and reminder flow
 - [x] Portal signed in to the org with its own OAuth client (client credentials flow, API-only user): all 5 checks in `portal/live_check.py` passed against the live org
 - [x] Power BI report: three pages on a star schema of 22,127 rows, totals checked against the SQL views ([pictures](docs/power-bi.md))
-- [ ] UAT with real testers
+
+Not done: user acceptance testing with outside testers. The [plan](docs/uat-plan.md) and 18 cases are written, and `uat/results.csv` is empty until someone runs them.
 
 ## A bug the live check found
 
-All 9 Apex tests passed, but the first live check showed that the status page could not find any application. The email travels in a request header. Its name can reach Apex in lowercase, and Apex map keys are case sensitive. The tests set the header with the same capitals as the code, so they missed it. The lookup now ignores case, and the test sends the lowercase name.
+All 9 Apex tests at the time passed, but the first live check showed that the status page could not find any application. The email travels in a request header. Its name can reach Apex in lowercase, and Apex map keys are case sensitive. The tests set the header with the same capitals as the code, so they missed it. The lookup now ignores case, and the test sends the lowercase name.
 
-## Two access problems found before UAT
+## Two access problems the role check found
 
 Checking each role's access in the live org showed that staff could not open student records, and that the report folders were visible only to the administrator. The earlier checks had run as an administrator, who sees everything.
 
@@ -95,7 +96,7 @@ The portal starts in local mode: it keeps applications in SQLite and writes conf
 - [Process maps, before and after](docs/process-map.md)
 - [Requirements and where each is tested](docs/requirements.md)
 - [Implementation plan and go-live checklist](docs/implementation-plan.md)
-- [UAT plan](docs/uat-plan.md), [test cases](uat/test-cases.csv) and [results](uat/results.csv)
+- [UAT plan](docs/uat-plan.md), [test cases](uat/test-cases.csv) and [results log](uat/results.csv) (empty, not run yet)
 - [Salesforce setup](docs/salesforce-setup.md) and [Power BI guide](docs/power-bi.md)
 
 ## Layout

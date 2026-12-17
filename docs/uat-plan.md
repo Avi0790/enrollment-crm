@@ -1,5 +1,7 @@
 # User acceptance test plan
 
+**Status:** written, not run yet.
+
 **Goal:** people in each role confirm the system does what [the requirements](requirements.md) say.
 
 **Needed before starting:** the Salesforce app is deployed, Apex tests pass, the sample data is loaded, and the portal runs with `PORTAL_BACKEND=salesforce`.

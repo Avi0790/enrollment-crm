@@ -25,7 +25,7 @@ All people and records are made up.
 | Roles | Counselor, manager, analyst and portal user. Only managers can record a decision. |
 | Data migration | Cleans three messy files, joins duplicate people, checks that every row is accounted for |
 | Reporting | SQL views and a Power BI star schema, plus Salesforce reports and a dashboard: funnel, yield, seats filled, days to decision |
-| Testing | 33 Python tests, 9 Apex test methods, and an 18-case UAT plan linked to 12 requirements |
+| Testing | 35 Python tests, 9 Apex test methods, and an 18-case UAT plan linked to 12 requirements |
 
 ## How it fits together
 

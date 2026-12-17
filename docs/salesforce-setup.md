@@ -68,5 +68,5 @@ Setup > **Deliverability**: set the access level to **All email**. Free orgs can
 1. Setup > **External Client App Manager** > New. Turn on OAuth, add the scope **Manage user data via APIs (api)**, and use `https://localhost` as the callback.
 2. Turn on the **Client Credentials Flow** and choose the user it runs as. In a real school this is a separate user with only the Portal Integration permission set.
 3. Assign that user the Portal Integration permission set.
-4. Copy `.env.example` to `.env`. Fill in your org address, the consumer key and secret, and set `PORTAL_BACKEND=salesforce`.
+4. Run `python -m portal.connect`. It asks for your org address, the consumer key and the secret at a hidden prompt, tests the sign-in and writes `.env`.
 5. Run `flask --app portal.app run`, then submit an application and find it in Salesforce.

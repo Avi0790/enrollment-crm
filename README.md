@@ -10,6 +10,8 @@ All people and records are made up.
 
 ![Application form](docs/images/apply.png)
 
+![Power BI report, overview page](docs/images/powerbi-overview.png)
+
 ## What it does
 
 | Feature | How |
@@ -56,7 +58,7 @@ Duplicate matching found 406 of the 428 planted duplicate pairs (95%) and joined
 - [x] Four Salesforce reports, a dashboard and a scheduled flow
 - [x] Live check in the org: API, duplicate rules, status lookup, document workflow and reminder flow
 - [ ] Portal signed in to the org with its own OAuth client
-- [ ] Power BI report
+- [x] Power BI report: three pages on a star schema of 22,127 rows, totals checked against the SQL views ([pictures](docs/power-bi.md))
 - [ ] UAT with real testers
 
 ## A bug the live check found

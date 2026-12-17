@@ -13,7 +13,7 @@ case,requirement,role,steps,expected_result
 12,R8,Manager,Change the same application to Admitted.,It is saved and Decision On shows today's date.
 13,R9,Analyst,Open any application and try to edit it.,The record opens. Editing is not possible.
 14,R10,Manager,Clear Open for Applications on Spring 2028. Then submit an application for that term.,The form says the term is not open. Nothing is saved.
-15,R11,Manager,Compare record counts in Salesforce with the three files in data/clean/sample.,All three counts match.
+15,R11,Manager,Count the Salesforce records that have an Applicant ID or External ID (these came from the files). Add the rows that the duplicate rule held back. Compare with the three files in data/clean/sample.,Loaded plus held back equals the file for students and applications and documents.
 16,R11,Manager,Pick 10 loaded applications at random. Compare each with the file.,All fields match.
 17,R12,Analyst,Open the enrollment dashboard. Compare applications per status with the All Applications list.,The numbers match.
 18,R12,Analyst,Open the Power BI report. Compare enrolled per term with the output of python -m reporting.build.,The numbers match.

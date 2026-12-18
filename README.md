@@ -1,5 +1,7 @@
 # Enrollment management and student admissions CRM
 
+![tests](https://github.com/Avi0790/enrollment-crm/actions/workflows/tests.yml/badge.svg)
+
 An admissions system for a small university. Students apply and check their status on a web form. Staff work the applications in Salesforce. Reports come from SQL and Power BI.
 
 All people and records are made up.
